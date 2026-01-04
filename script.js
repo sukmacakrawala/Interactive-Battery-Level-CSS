@@ -1,24 +1,19 @@
-const slider = document.getElementById("battery-slider");
-const level = document.getElementById("battery-level");
-const text = document.getElementById("percentage-text");
-const batteryCase = document.querySelector(".battery-case");
+const glass = document.getElementById("glass");
+const panicBtn = document.getElementById("panicBtn");
+const overlay = document.getElementById("overlay");
 
-slider.addEventListener("input", (e) => {
-  const value = e.target.value;
-  text.innerText = value + "%";
+// 1. Klik kaca untuk membuka
+glass.addEventListener("click", () => {
+  glass.classList.toggle("open");
+});
 
-  // Update lebar baterai lewat CSS Variable
-  document.documentElement.style.setProperty("--battery-width", value + "%");
-
-  // Logika Warna & Getar
-  if (value > 50) {
-    document.documentElement.style.setProperty("--battery-color", "#10b981"); // Hijau
-    batteryCase.classList.remove("critical-shake");
-  } else if (value <= 50 && value > 20) {
-    document.documentElement.style.setProperty("--battery-color", "#f59e0b"); // Oranye
-    batteryCase.classList.remove("critical-shake");
+// 2. Klik tombol untuk memicu alert
+panicBtn.addEventListener("click", () => {
+  if (glass.classList.contains("open")) {
+    overlay.style.display = "flex";
+    // Menambahkan efek getar pada layar
+    document.body.classList.add("shake");
   } else {
-    document.documentElement.style.setProperty("--battery-color", "#ef4444"); // Merah
-    batteryCase.classList.add("critical-shake"); // Mulai Bergetar!
+    alert("Buka kacanya dulu!");
   }
 });

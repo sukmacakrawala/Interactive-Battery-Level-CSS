@@ -3,16 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Interactive Battery Level CSS</title>
+    <title>Don't Push!! (The Panic Button)</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="battery-wrapper">
-      <div class="battery-case">
-        <div id="battery-level" class="battery-level"></div>
+    <div class="emergency-box">
+      <div class="glass-cover" id="glass">
+        <span>LIFT TO OPEN</span>
       </div>
-      <div id="percentage-text" class="percentage">100%</div>
-      <input type="range" id="battery-slider" min="0" max="100" value="100">
+      <button class="panic-button" id="panicBtn">DO NOT PUSH</button>
+    </div>
+
+    <div class="alert-overlay" id="overlay">
+      <h1>SYSTEM OVERLOAD! 🚨</h1>
+      <button onclick="location.reload()">REBOOT</button>
+    </div>
   </body>
   <script src="script.js"></script>
 </html>
